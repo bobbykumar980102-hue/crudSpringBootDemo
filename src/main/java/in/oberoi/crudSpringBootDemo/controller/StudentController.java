@@ -1,14 +1,15 @@
 package in.oberoi.crudSpringBootDemo.controller;
 
+import in.oberoi.crudSpringBootDemo.dto.CreateStudentRequestDTO;
+import in.oberoi.crudSpringBootDemo.dto.CreateStudentResponseDTO;
 import in.oberoi.crudSpringBootDemo.entity.Student;
 import in.oberoi.crudSpringBootDemo.service.StudentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Component;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Scanner;
+
 @RestController
 @RequestMapping("/api/students")
 public class StudentController {
@@ -21,8 +22,8 @@ public class StudentController {
 
     //create student
     @PostMapping("/create")
-    public ResponseEntity<Student> createStudent(@RequestBody Student student){
-        Student createdStudent = studentService.createStudent(student);
+    public ResponseEntity<CreateStudentResponseDTO> createStudent(@RequestBody CreateStudentRequestDTO studentRequestDTO){
+        CreateStudentResponseDTO createdStudent = studentService.createStudent(studentRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdStudent);
     }
 
@@ -69,5 +70,13 @@ public class StudentController {
         return ResponseEntity.ok("Record deleted");
     }
 
+    @PatchMapping("/delete-soft/{id}")
+    public ResponseEntity<String> deleteStudentSoftly(@PathVariable Long id){
+        Boolean isDeleted = studentService.deleteStudentSoftly(id);
 
+        if(!isDeleted){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok("Record Deleted");
+    }
 }
