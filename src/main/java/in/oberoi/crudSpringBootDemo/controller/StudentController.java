@@ -1,7 +1,6 @@
 package in.oberoi.crudSpringBootDemo.controller;
 
-import in.oberoi.crudSpringBootDemo.dto.CreateStudentRequestDTO;
-import in.oberoi.crudSpringBootDemo.dto.CreateStudentResponseDTO;
+import in.oberoi.crudSpringBootDemo.dto.*;
 import in.oberoi.crudSpringBootDemo.entity.Student;
 import in.oberoi.crudSpringBootDemo.service.StudentService;
 import org.springframework.http.HttpStatus;
@@ -29,8 +28,8 @@ public class StudentController {
 
     //read student
     @GetMapping("/get/{id}")
-    public ResponseEntity<Student> getStudent(@PathVariable Long id){
-        Student studentResponse = studentService.getStudent(id);
+    public ResponseEntity<GetResponseDto> getStudent(@PathVariable Long id){
+        GetResponseDto studentResponse = studentService.getStudent(id);
         if(studentResponse == null){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
@@ -40,8 +39,8 @@ public class StudentController {
 
     //read all student
     @GetMapping("/getAll")
-    public ResponseEntity<List<Student>> getAllStudent(){
-        List<Student> studentList = studentService.getAllStudent();
+    public ResponseEntity<List<GetResponseDto>> getAllStudent(){
+        List<GetResponseDto> studentList = studentService.getAllStudent();
 
         if(studentList.isEmpty()){
             return ResponseEntity.notFound().build();
@@ -51,8 +50,8 @@ public class StudentController {
 
     //update student
     @PutMapping("/update/{id}")
-    public ResponseEntity<Student> updateStudent(@PathVariable Long id,@RequestBody Student student){
-        Student studentResponse = studentService.upadateStudent(id,student);
+    public ResponseEntity<UpdateStudentResponseDto> updateStudent(@PathVariable Long id, @RequestBody UpdateStudentRequestDto updateStudentRequestDto){
+        UpdateStudentResponseDto studentResponse = studentService.upadateStudent(id,updateStudentRequestDto);
         if(studentResponse == null){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
